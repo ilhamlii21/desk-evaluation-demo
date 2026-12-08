@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 02 — Latar Belakang | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="2">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">1. Latar Belakang</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">📌 BAB I • 1. Latar Belakang &amp; Bukti Mitra</div>
+      <h2 class="slide-title">Urgensi Ketersediaan <span class="muted">Etape Banyumas</span></h2>
+      <p class="slide-desc">Kebutuhan operasional harian mitra bertolak belakang dengan risiko pembaruan langsung pada server produksi non-root.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="chip blue" style="margin-bottom:10px;">Bukti Studi Pendahuluan (30 Nov 2026)</span>
+          <h3>Hasil Kuesioner 5 Pengelola &amp; Tim Teknis Etape</h3>
+          <p>Etape mengintegrasikan data komoditas pangan dari tingkat kecamatan hingga <em>chapter</em> pasar di Banyumas [1], [2].</p>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="val">80%</div>
+              <div class="lbl">Akses setiap hari (4/5 responden)</div>
+            </div>
+            <div class="stat-card">
+              <div class="val">100%</div>
+              <div class="lbl">Skor 5/5 urgensi <em>zero-downtime</em></div>
+            </div>
+            <div class="stat-card">
+              <div class="val">80%</div>
+              <div class="lbl">Butuh update latar belakang</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="chip red" style="margin-bottom:10px;">Masalah Eksisting di Lapangan</span>
+          <h3>Risiko Pembaruan Langsung di Direktori Aktif</h3>
+          <ul class="clean">
+            <li><strong>Downtime 9–45 Detik:</strong> Penarikan kode &amp; pembaruan pustaka menimpa berkas saat sistem sedang berjalan [4], [10].</li>
+            <li><strong>Dampak Operasional:</strong> Menghambat transaksi harga petani, pemantauan stok pasar, dan memaksa pencatatan manual.</li>
+            <li><strong>Tanpa Rollback Cepat:</strong> Rawan kelalaian manual dan butuh waktu lama untuk pemulihan bila rilis gagal.</li>
+            <li><strong>Kendala Infrastruktur:</strong> Server Prodi non-root (2 vCPU, 4 GB RAM, 64 GB HDD) tidak mendukung Docker/Kubernetes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 02</h4>
+    <p>Tekankan bahwa latar belakang ini berbasis bukti nyata kuesioner 5 responden mitra Etape pada 30 November 2026 (80% pakai tiap hari, 100% menilai zero-downtime sangat penting), bukan asumsi pribadi.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 02 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman1.html">‹</a>
+    <a class="dock-btn-next" href="halaman3.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

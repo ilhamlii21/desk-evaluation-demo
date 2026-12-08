@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 03 — Solusi Usulan | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="3">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">1. Latar Belakang — Solusi</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">💡 BAB I • Celah Penelitian &amp; Solusi Usulan</div>
+      <h2 class="slide-title">Dari Manual In-Place ke <span class="muted">Atomic Symlink CI/CD</span></h2>
+      <p class="slide-desc">Menjembatani keterbatasan server lokal non-root tanpa mengorbankan ketersediaan layanan.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="chip red" style="margin-bottom:10px;">Metode Eksisting</span>
+          <h3>Pembaruan Langsung</h3>
+          <p>Menimpa direktori aktif saat trafik berjalan. Menyebabkan <em>downtime</em> 9–45 detik, galat HTTP 500, dan tanpa pemulihan instan.</p>
+        </div>
+        <div class="card">
+          <span class="chip blue" style="margin-bottom:10px;">Pendekatan Umum</span>
+          <h3>Docker / Kubernetes</h3>
+          <p>Strategi <em>Blue-Green</em>/<em>Canary</em> berbasis kontainer [7], [11], [12] terbukti <em>zero-downtime</em>, tetapi menuntut akses <em>root</em> dan RAM besar.</p>
+        </div>
+        <div class="card" style="border-color:#0f172a; border-width:1.5px;">
+          <span class="chip green" style="margin-bottom:10px;">Usulan Penelitian</span>
+          <h3>CI/CD + Atomic Symlink</h3>
+          <p>Kompilasi aset terisolasi di Server 2, transfer via <strong>Tailscale SSH</strong>, pergantian versi <strong>&lt; 1 ms</strong> via POSIX <code>rename(2)</code> + <em>instant rollback</em>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+        <div>
+          <h3>Evaluasi Empiris Komparatif</h3>
+          <p>Membandingkan metode pembaruan langsung vs <em>Atomic Symlink Deployment</em> secara kuantitatif.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="chip blue">⏱️ Durasi Downtime</span>
+          <span class="chip green">✅ Success Rate</span>
+          <span class="chip purple">↩️ Recovery Time</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 03</h4>
+    <p>Jelaskan posisi penelitian kita: penelitian terdahulu banyak pakai Docker/Kubernetes (butuh root &amp; spek tinggi), sedangkan server Prodi kita non-root &amp; 4 GB RAM. Solusi kita ringan, native, dan zero-downtime.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 03 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman2.html">‹</a>
+    <a class="dock-btn-next" href="halaman4.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

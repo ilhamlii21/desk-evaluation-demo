@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 10 — Metodologi & Arsitektur | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="10">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">8. Metodologi — Arsitektur</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">🏗️ BAB III • 8. Metodologi Penelitian &amp; Perancangan Sistem</div>
+      <h2 class="slide-title">Alur Penelitian, Arsitektur 2 Server, <span class="muted">&amp; Atomic Symlink</span></h2>
+
+      <div class="flow-row">
+        <div class="flow-pill">1. Identifikasi &amp; Kuesioner</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-pill">2. Studi Literatur</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-pill">3. Perancangan Sistem</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-pill">4. Implementasi</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-pill">5. Uji Coba &amp; Probing</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-pill">6. Analisis &amp; Evaluasi</div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1.45fr 1fr; align-items: stretch;">
+        <div class="card" style="padding: 14px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <img src="arsitektur.jpg" alt="Desain Arsitektur Sistem CI/CD dan Jaringan Etape" style="width:100%; height:auto; max-height:330px; object-fit:contain; border-radius:10px;" />
+          <p style="font-size:12px; color:#64748b; margin-top:8px; text-align:center;"><strong>Gambar 3.2</strong> Desain Arsitektur 2 Server (Production &amp; Development CI/CD)</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <pre class="tree" style="font-size:11.5px; padding:13px 15px;">/home/user/etape/
+├── public_html -&gt; releases/20261019_095008/public
+├── backups/
+│   └── backup_20261019_094935.sql.gz
+├── releases/
+│   ├── 20261016_094334/   (rollback)
+│   └── 20261019_095008/   (aktif)
+├── shared/ (.env &amp; storage/)
+└── scripts/
+    ├── pre_deploy_backup.sh
+    ├── activate_release.sh (mv -T)
+    ├── rollback.sh (+ view:clear)
+    └── prune_releases.sh</pre>
+          <div class="card" style="padding:12px 14px;">
+            <p style="font-size:12.5px; line-height:1.45;"><strong>Server 1 (Prodi):</strong> 2 vCPU, 4 GB RAM, 64 GB HDD, Debian 13 (non-root).<br><strong>Server 2 (Dev/CI):</strong> Jenkins Poll SCM 1m, Prometheus, Grafana, &amp; Uptime Kuma.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 10</h4>
+    <p>Jelaskan pemisahan Server 2 (Jenkins build + monitoring) dan Server 1 (Production), kenapa Jenkins pakai Poll SCM 1 menit (karena di jaringan privat), serta cara kerja 4 skrip di folder scripts/.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 10 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman9.html">‹</a>
+    <a class="dock-btn-next" href="halaman11.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

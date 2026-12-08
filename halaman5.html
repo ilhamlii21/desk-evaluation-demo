@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 05 — Tujuan Penelitian | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="5">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">3. Tujuan Penelitian</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">🎯 BAB I • 3. Tujuan Penelitian</div>
+      <h2 class="slide-title">Target Capaian <span class="muted">Sistem Usulan</span></h2>
+      <p class="slide-desc">Selaras langsung dengan tiga rumusan masalah untuk menghadirkan rilis perangkat lunak yang otomatis, aman, dan nirhenti.</p>
+
+      <div class="card" style="margin-bottom:16px; border-left:4px solid #0f172a;">
+        <h3>Tujuan Utama</h3>
+        <p>Merancang dan mengimplementasikan <em>CI/CD Pipeline</em> otomatis dengan strategi <strong>Atomic Symlink Deployment</strong> pada platform Etape guna meningkatkan keandalan, efisiensi waktu, dan konsistensi rilis pada server <em>on-premises</em> non-root.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="chip blue" style="margin-bottom:10px;">Tujuan 1</span>
+          <h3>Pipeline Otomatis Terisolasi</h3>
+          <p>Mengimplementasikan arsitektur <em>pipeline</em> CI/CD berbasis Jenkins untuk kompilasi aset dan pengiriman artefak via koneksi aman Tailscale.</p>
+        </div>
+        <div class="card">
+          <span class="chip green" style="margin-bottom:10px;">Tujuan 2</span>
+          <h3>Eliminasi Downtime</h3>
+          <p>Menerapkan strategi <em>Atomic Symlink Switching</em> berbasis POSIX guna mengeliminasi waktu henti layanan saat pembaruan aplikasi berlangsung.</p>
+        </div>
+        <div class="card">
+          <span class="chip purple" style="margin-bottom:10px;">Tujuan 3</span>
+          <h3>Instant Rollback &amp; Evaluasi</h3>
+          <p>Membangun mekanisme pencadangan &amp; pemulihan cepat serta mengevaluasi efektivitasnya terhadap metode pembaruan langsung.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 05</h4>
+    <p>Tegaskan keselarasan 1-ke-1 antara 3 Rumusan Masalah dengan 3 Tujuan Khusus Penelitian.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 05 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman4.html">‹</a>
+    <a class="dock-btn-next" href="halaman6.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 11 — Skenario Pengujian & Jadwal | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="11">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">8. Metodologi — Pengujian &amp; Jadwal</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">🧪 BAB III • Skenario Pengujian &amp; Jadwal Pelaksanaan</div>
+      <h2 class="slide-title">Rencana Uji Komparatif <span class="muted">&amp; Timeline 6 Bulan</span></h2>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="card">
+          <span class="chip red" style="margin-bottom:8px;">Skenario 1 • Baseline</span>
+          <h3>Pembaruan Langsung</h3>
+          <p>Menjalankan prosedur pembaruan lama langsung di direktori aktif sambil menjalankan <em>HTTP probing</em> untuk mencatat galat 5xx &amp; durasi <em>downtime</em>.</p>
+        </div>
+        <div class="card">
+          <span class="chip green" style="margin-bottom:8px;">Skenario 2 • Usulan</span>
+          <h3>CI/CD + Atomic Symlink</h3>
+          <p>Memicu <em>pipeline</em> otomatis via cabang <code>Main</code> (Poll SCM 1 menit) beberapa kali, lalu mencatat <em>success rate</em> dan <em>downtime</em> saat aktivasi.</p>
+        </div>
+        <div class="card">
+          <span class="chip blue" style="margin-bottom:8px;">Skenario 3 • Pemulihan</span>
+          <h3>Simulasi Gagal &amp; Rollback</h3>
+          <p>Mensimulasikan rilis bermasalah lalu menjalankan <code>rollback.sh</code> untuk mengukur <em>recovery time</em> hingga halaman kembali normal.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:6%;">No</th>
+              <th>Tahapan Kegiatan Penelitian</th>
+              <th style="text-align:center; width:7%;">B1</th>
+              <th style="text-align:center; width:7%;">B2</th>
+              <th style="text-align:center; width:7%;">B3</th>
+              <th style="text-align:center; width:7%;">B4</th>
+              <th style="text-align:center; width:7%;">B5</th>
+              <th style="text-align:center; width:7%;">B6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Studi Literatur</td><td style="text-align:center;">✔</td><td style="text-align:center;">✔</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td>Pengumpulan Data (Kuesioner &amp; Observasi Server)</td><td></td><td style="text-align:center;">✔</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td>Perancangan Pipeline CI/CD &amp; Atomic Symlink</td><td></td><td></td><td style="text-align:center;">✔</td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td>Implementasi Sistem pada Server Etape</td><td></td><td></td><td style="text-align:center;">✔</td><td style="text-align:center;">✔</td><td></td><td></td></tr>
+            <tr><td>5</td><td>Pengujian Sistem (Downtime, Rilis, &amp; Rollback)</td><td></td><td></td><td></td><td style="text-align:center;">✔</td><td style="text-align:center;">✔</td><td></td></tr>
+            <tr><td>6</td><td>Analisis Hasil &amp; Penyusunan Laporan Tugas Akhir</td><td></td><td></td><td></td><td></td><td style="text-align:center;">✔</td><td style="text-align:center;">✔</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 11</h4>
+    <p>Paparkan bagaimana data pengujian diambil secara objektif dengan HTTP probing ke etapebanyumas.id, log Jenkins, serta monitoring Grafana/Uptime Kuma. Tunjukkan posisi progress kita saat ini di Bulan 3.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 11 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman10.html">‹</a>
+    <a class="dock-btn-next" href="halaman12.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

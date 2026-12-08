@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 08 — Tinjauan Pustaka | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="8">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">6. Tinjauan Pustaka</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">📚 BAB II • 6. Tinjauan Pustaka (10 Referensi 2022–2026)</div>
+      <h2 class="slide-title">Pemetaan Penelitian Terdahulu <span class="muted">&amp; Research Gap</span></h2>
+      <p class="slide-desc">Analisis komparatif 10 literatur terkini menunjukkan celah pada implementasi <em>zero-downtime</em> ringan di server lokal non-root.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Peneliti &amp; Tahun</th>
+              <th style="width:19%;">Pendekatan</th>
+              <th style="width:28%;">Temuan / Keterbatasan</th>
+              <th style="width:29%;">Perbedaan Penelitian Ini</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rofik &amp; Sidhimantra</strong> (2026) [3]<br><strong>Amrullah &amp; Ali</strong> (2022) [4]</td>
+              <td><span class="chip">Jenkins / CI/CD</span></td>
+              <td>Mengurangi konfigurasi manual, namun masih menimpa direktori aktif tanpa <em>rollback</em> instan.</td>
+              <td>Mengganti pembaruan langsung dengan <strong>Atomic Symlink</strong> &amp; <em>instant rollback</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Setyoko &amp; Zahra</strong> (2023) [5]<br><strong>Aprilia &amp; Mulianingtyas</strong> (2024) [6]</td>
+              <td><span class="chip blue">CI/CD Paralel</span></td>
+              <td>Build lebih cepat 40%, namun belum mengukur eliminasi <em>downtime</em> saat transisi versi.</td>
+              <td>Mengisolasi <em>build</em> di Server 2 &amp; mengukur <em>downtime</em>, <em>success rate</em>, dan <em>rollback</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Erdenebat et al.</strong> (2023) [7]<br><strong>Anuar &amp; Latifah</strong> (2025) [11]</td>
+              <td><span class="chip purple">Docker / OpenShift</span></td>
+              <td>Rilis terstruktur, tetapi butuh spesifikasi besar (8–16 vCPU, 32 GB RAM) &amp; akses <em>root</em>.</td>
+              <td>Berjalan <em>native</em> tanpa kontainer di server terbatas (2 vCPU, 4 GB RAM, non-root).</td>
+            </tr>
+            <tr>
+              <td><strong>Yella et al.</strong> (2026) [12]<br><strong>Syah</strong> [8], <strong>Pratama</strong> [9]</td>
+              <td><span class="chip red">Cloud Blue-Green</span></td>
+              <td><em>Uptime</em> 99,95%, namun bergantung pada layanan <em>cloud</em> berbayar &amp; <em>load balancer</em> multi-server.</td>
+              <td>Mencapai <em>zero-downtime</em> pada satu peladen <em>on-premises</em> tanpa <em>cloud</em> berbayar.</td>
+            </tr>
+            <tr>
+              <td><strong>Medvedev</strong> (2026) [10]</td>
+              <td><span class="chip green">Atomic Symlink</span></td>
+              <td>Membuktikan perpindahan direktori POSIX <code>rename(2)</code> tanpa <em>root</em>, belum terintegrasi pipeline utuh.</td>
+              <td>Mengintegrasikan ke dalam <strong>CI/CD Jenkins</strong> penuh untuk monolitik Laravel-React Etape.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 08</h4>
+    <p>Tunjukkan bahwa kita sudah merangkum 10 literatur (2022–2026) sesuai standar kampus. Celah utamanya: solusi zero-downtime lain butuh Docker/AWS mahal, sedangkan penelitian kita memakai Atomic Symlink native di server lokal Prodi.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 08 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman7.html">‹</a>
+    <a class="dock-btn-next" href="halaman9.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

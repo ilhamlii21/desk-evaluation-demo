@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 01 — Introduction | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="1">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">Introduction &amp; Profile</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container">
+      <div class="eyebrow-pill">⭐ Proposal Tugas Akhir • S1 Rekayasa Perangkat Lunak 2026</div>
+      <h1 class="hero-title" style="font-size: clamp(26px, 3.1vw, 38px); line-height: 1.22; max-width: 960px;">
+        Implementasi CI/CD Pipeline dengan Strategi Atomic Symlink Deployment
+        <span class="muted">untuk Meminimalkan Downtime pada Etalase Pertanian Banyumas</span>
+      </h1>
+      <p class="slide-desc center" style="font-style: italic; font-size: 14.5px; margin-bottom: 24px;">
+        Implementation of a CI/CD Pipeline with an Atomic Symlink Deployment Strategy to Minimize Downtime on Etalase Pertanian Banyumas
+      </p>
+
+      <div class="profile-row">
+        <div class="profile-card">
+          <div class="avatar purple">I</div>
+          <div class="profile-info">
+            <div class="name">Ilham Lii Assidaq</div>
+            <div class="role">Peneliti • S1 Rekayasa Perangkat Lunak</div>
+            <div class="meta">NIM: 2311104068</div>
+          </div>
+          <span class="chip" style="margin-left:auto;">Bab I – III</span>
+        </div>
+        <div class="profile-card">
+          <div class="avatar blue">T</div>
+          <div class="profile-info">
+            <div class="name">Universitas Telkom</div>
+            <div class="role">Direktorat Kampus Purwokerto</div>
+            <div class="meta">Studi Kasus: Etape Banyumas</div>
+          </div>
+          <span class="chip blue" style="margin-left:auto;">2026</span>
+        </div>
+      </div>
+
+      <div class="built-bar">
+        <span class="label">BUILT WITH</span>
+        <span>⚙️ Jenkins Poll SCM</span>
+        <span>🔗 Atomic Symlink (POSIX)</span>
+        <span>🛡️ Tailscale SSH</span>
+        <span>☁️ Cloudflare Tunnel</span>
+        <span>📊 Prometheus &amp; Grafana</span>
+        <span>🎓 Telkom University</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 01</h4>
+    <p>Salam pembuka kepada Bapak/Ibu dosen pembimbing. Perkenalkan nama, NIM, dan judul Proposal Tugas Akhir: Implementasi CI/CD Pipeline dengan Strategi Atomic Symlink Deployment untuk Meminimalkan Downtime pada Etalase Pertanian Banyumas.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 01 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle dock-disabled" href="halaman1.html">‹</a>
+    <a class="dock-btn-next" href="halaman2.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

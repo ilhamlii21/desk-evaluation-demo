@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 04 — Rumusan Masalah | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="4">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">2. Rumusan Masalah</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">❓ BAB I • 2. Rumusan Masalah</div>
+      <h2 class="slide-title">Tiga Pertanyaan <span class="muted">Utama Penelitian</span></h2>
+      <p class="slide-desc">Dirumuskan untuk menjawab kendala rilis manual, keterbatasan infrastruktur non-root, dan validasi kinerja secara objektif.</p>
+
+      <div class="num-stack">
+        <div class="num-card">
+          <div class="num-badge">01</div>
+          <div>
+            <h4>Perancangan Pipeline CI/CD Ringan Tanpa Kontainer</h4>
+            <p>Bagaimana merancang <em>pipeline</em> CI/CD otomatis berbasis Jenkins yang mampu mendistribusikan artefak rilis ke peladen <em>on-premises</em> non-root di dalam jaringan privat Tailscale secara ringan tanpa kontainerisasi Docker?</p>
+          </div>
+        </div>
+        <div class="num-card">
+          <div class="num-badge">02</div>
+          <div>
+            <h4>Implementasi Strategi Atomic Symlink Deployment</h4>
+            <p>Bagaimana mengimplementasikan strategi <em>Zero-Downtime Atomic Symlink Deployment</em> pada aplikasi monolitik Etape guna meminimalkan <em>downtime</em> yang terjadi pada metode pembaruan langsung?</p>
+          </div>
+        </div>
+        <div class="num-card">
+          <div class="num-badge">03</div>
+          <div>
+            <h4>Evaluasi Efektivitas Pipeline &amp; Mekanisme Rollback</h4>
+            <p>Bagaimana efektivitas implementasi <em>pipeline</em> CI/CD dan mekanisme <em>instant rollback</em> terhadap durasi <em>downtime</em>, tingkat keberhasilan rilis, dan waktu pemulihan dibandingkan metode pembaruan langsung?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 04</h4>
+    <p>Bacakan ketiga rumusan masalah secara runtut: (1) Desain pipeline ringan tanpa Docker, (2) Implementasi Atomic Symlink untuk zero-downtime, (3) Pengukuran efektivitas kuantitatif 3 metrik.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 04 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman3.html">‹</a>
+    <a class="dock-btn-next" href="halaman5.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

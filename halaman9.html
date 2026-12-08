@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 09 — Landasan Teori | Etape CI/CD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="9">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>EtapeCI/CD</span>
+      <span class="tag-pill">Atomic Symlink</span>
+    </div>
+    <div class="section-pill">7. Landasan Teori</div>
+    <div class="top-actions">
+      <div class="timer-pill"><span class="timer-dot"></span><span id="timerVal">00:00</span></div>
+      <button class="notes-btn" id="notesBtn">📝 Notes</button>
+      <button class="fs-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <div class="container left">
+      <div class="eyebrow-pill" style="width:fit-content;">🧠 BAB II • 7. Landasan Teori</div>
+      <h2 class="slide-title">Konsep Inti <span class="muted">&amp; Metrik Evaluasi</span></h2>
+      <p class="slide-desc">Fondasi teoritis yang melandasi desain arsitektur <em>pipeline</em> dan pengukuran kuantitatif kinerja rilis.</p>
+
+      <div class="grid-2">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card">
+            <h3>DevOps, CI/CD, &amp; Jenkins</h3>
+            <p><strong>CI</strong> memverifikasi kode otomatis, <strong>CD</strong> merilis artefak tanpa intervensi manual. <strong>Jenkins</strong> mengorkestrasi <code>Jenkinsfile</code> dengan pemicu <em>Poll SCM</em> setiap 1 menit [4], [8].</p>
+          </div>
+          <div class="card">
+            <h3>Atomic Symlink Deployment (POSIX)</h3>
+            <p>Memisahkan <code>releases/</code>, <code>shared/</code>, dan tautan <code>public_html</code>. Perpindahan memakai <code>ln -s</code> + <code>mv -T</code> (<em>syscall</em> <code>rename(2)</code>) dalam <strong>&lt; 1 ms</strong> tanpa akses <em>root</em> [10].</p>
+          </div>
+          <div class="card">
+            <h3>Tailscale VPN &amp; Cloudflare Tunnel</h3>
+            <p><strong>Tailscale</strong> mengamankan jalur SSH transfer artefak antar-peladen, sedangkan <strong>Cloudflare Tunnel</strong> menyediakan akses publik HTTPS tanpa IP publik langsung.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Rumus Metrik Evaluasi Kinerja</h3>
+          <div class="eq-card">
+            <div class="eq-label">Persamaan (2.1) — Durasi Downtime</div>
+            <div class="eq-math">T<sub>downtime</sub> = &Sigma;<sub>i=1..n</sub> &Delta;t<sub>error,i</sub></div>
+          </div>
+          <div class="eq-card">
+            <div class="eq-label">Persamaan (2.2) — Deployment Success Rate</div>
+            <div class="eq-math">Success Rate = (Jumlah Rilis Berhasil / Total Percobaan) &times; 100%</div>
+          </div>
+          <div class="eq-card">
+            <div class="eq-label">Persamaan (2.3) — Waktu Pemulihan (Recovery Time)</div>
+            <div class="eq-math">T<sub>recovery</sub> = T<sub>pulih</sub> &minus; T<sub>mulai rollback</sub></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <span class="chip green">Target Downtime: 0 detik</span>
+            <span class="chip blue">Target Success: &gt;95%</span>
+            <span class="chip purple">Target Rollback: &lt;5 detik</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <h4>Catatan Presentasi — Slide 09</h4>
+    <p>Jelaskan secara singkat mekanisme POSIX rename(2) (mv -T) yang membuat perpindahan symlink atomik dalam &lt; 1 milidetik, serta 3 rumus metrik yang akan dipakai di Bab IV.</p>
+  </aside>
+
+  <nav class="dock" id="dock">
+    <div class="dock-slide"><span class="lbl">SLIDE</span> 09 / 12</div>
+    <div class="dock-sep"></div>
+    <a class="dock-btn-circle" href="halaman8.html">‹</a>
+    <a class="dock-btn-next" href="halaman10.html">Next ›</a>
+    <div class="dock-sep"></div>
+    <div class="dock-hints">
+      <span><span class="kbd">←</span><span class="kbd">→</span> Navigate</span>
+      <span><span class="kbd">N</span> Notes</span>
+      <span><span class="kbd">F</span> Full</span>
+      <span><span class="kbd">H</span> Hide</span>
+    </div>
+    <button class="dock-btn-circle" id="hideDockBtn" title="Hide dock (H)">⌄</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>
